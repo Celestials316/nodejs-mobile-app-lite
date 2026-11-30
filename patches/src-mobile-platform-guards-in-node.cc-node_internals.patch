@@ -19,19 +19,19 @@ Co-authored-by: Jaime Bernardo <jaime@janeasystems.com>
  2 files changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/src/node.cc b/src/node.cc
-index 8f1a3eaf49..cf6bbc58d5 100644
+index 6c9b51bfb5..d8b1dc9283 100644
 --- a/src/node.cc
 +++ b/src/node.cc
-@@ -704,6 +704,8 @@ void ResetStdio() {
+@@ -724,6 +724,8 @@ void ResetStdio(bool force_terminal_restore) {
        CHECK_NE(err, -1);
      }
  
 +#if !(defined(__APPLE__) && TARGET_OS_IPHONE)
 +    // tcsetattr is not working on iOS devices.
-     if (s.isatty) {
+     if (s.isatty && restore_terminal) {
        sigset_t sa;
        int err;
-@@ -725,6 +727,7 @@ void ResetStdio() {
+@@ -745,6 +747,7 @@ void ResetStdio(bool force_terminal_restore) {
        // - if the process group is orphaned, e.g. because the user logged out,
        //   tcsetattr fails with EIO
      }
@@ -40,10 +40,10 @@ index 8f1a3eaf49..cf6bbc58d5 100644
  #endif  // __POSIX__
  }
 diff --git a/src/node_internals.h b/src/node_internals.h
-index bb45d73e90..3d6deb6625 100644
+index 282c5fb533..473bccb2f6 100644
 --- a/src/node_internals.h
 +++ b/src/node_internals.h
-@@ -327,7 +327,7 @@ class ThreadPoolWork {
+@@ -360,7 +360,7 @@ class ThreadPoolWork {
  
  // Functions defined in node.cc that are exposed via the bootstrapper object
  

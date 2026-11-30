@@ -23,7 +23,7 @@ Co-authored-by: João Matos <joao@tritao.eu>
  1 file changed, 120 insertions(+), 4 deletions(-)
 
 diff --git a/common.gypi b/common.gypi
-index aee557e5e0..d300641dcc 100644
+index 474505ca14..da04b6cdd7 100644
 --- a/common.gypi
 +++ b/common.gypi
 @@ -117,7 +117,7 @@
@@ -59,7 +59,7 @@ index aee557e5e0..d300641dcc 100644
            ['OS=="solaris"', {
              # pull in V8's postmortem metadata
              'ldflags': [ '-Wl,-z,allextract' ]
-@@ -520,7 +537,7 @@
+@@ -521,7 +538,7 @@
          'cflags!': [ '-fno-omit-frame-pointer' ],
          'ldflags': [ '-fsanitize=undefined' ],
        }],
@@ -68,7 +68,7 @@ index aee557e5e0..d300641dcc 100644
          'xcode_settings': {
            'OTHER_CFLAGS+': [
              '-fno-omit-frame-pointer',
-@@ -629,11 +646,18 @@
+@@ -630,11 +647,18 @@
            }],
            ['_toolset=="host"', {
              'conditions': [
@@ -89,7 +89,7 @@ index aee557e5e0..d300641dcc 100644
                  'cflags': [ '-m64' ],
                  'ldflags': [ '-m64' ],
                }],
-@@ -832,6 +856,98 @@
+@@ -833,6 +857,98 @@
            }],
          ],
        }],

@@ -6,6 +6,7 @@
 </tr>
 <tr>
 <td>
+<a href="#27.0.0-3">27.0.0-3 (private App alpha)</a><br/>
 <a href="#27.0.0-2">27.0.0-2 (private App alpha)</a><br/>
 <a href="#27.0.0-1">27.0.0-1 (private App alpha)</a><br/>
 <a href="#27.0.0-0">27.0.0-0 (private App alpha)</a><br/>
@@ -43,6 +44,21 @@
 </td>
 </tr>
 </table>
+
+<a id="27.0.0-3"></a>
+## 2026-11-30, Version 27.0.0-3 (Private Android App alpha)
+
+- Update the Android App lite runtime to Node.js 27.0.0-alpha.0.2.0, pinned
+  to `67d935706f7903245478d406eefce3e621085f6f`.
+- Rebase the reviewed 22-patch mobile series. Retain upstream V8 15.6.75.60,
+  HTTP/2 and TLS updates, filesystem fixes, zlib 1.4, zstd 1.6 and Undici
+  8.13.1.
+- Resolve the TTY teardown conflict so upstream's restore-only-if-changed
+  behavior remains active alongside the iOS `tcsetattr` guard.
+- Keep mandatory ECH, native HTTP/3, the reviewed danmu ICU profile,
+  JIT/native WebAssembly, workers/processes, async context and Node-API.
+- Require exact `27.0.0-alpha.0.2.0-3` mobile metadata and nghttp3 1.19.0 in
+  the API24 runtime gate. This remains an experimental alpha.
 
 <a id="27.0.0-2"></a>
 ## 2026-11-17, Version 27.0.0-2 (Private Android App alpha)

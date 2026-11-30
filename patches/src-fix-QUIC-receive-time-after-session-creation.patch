@@ -15,10 +15,10 @@ Assisted-by: Codex
  1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/src/quic/endpoint.cc b/src/quic/endpoint.cc
-index 13ca955fa2..e12efd5f51 100644
+index 04c9b9d3b4..42c6817b03 100644
 --- a/src/quic/endpoint.cc
 +++ b/src/quic/endpoint.cc
-@@ -1392,13 +1392,15 @@ void Endpoint::Receive(const uint8_t* data,
+@@ -1399,13 +1399,15 @@ void Endpoint::Receive(const uint8_t* data,
      // received in the same I/O burst are processed before any responses
      // are generated. The deferred flush via BindingData's uv_check
      // callback calls SendPendingData once per dirty session after all

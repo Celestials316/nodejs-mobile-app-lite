@@ -2,13 +2,13 @@
 
 ## Pin
 
-- Tag: `v27.0.0-alpha.0.1.1`
-- Commit: `6c7c89331d062a47d6fe3d16b3c00e4a3145826d`
-- Node: `27.0.0-alpha.0.1.1`
-- V8: `15.6.75.50`
+- Tag: `v27.0.0-alpha.0.2.0`
+- Commit: `67d935706f7903245478d406eefce3e621085f6f`
+- Node: `27.0.0-alpha.0.2.0`
+- V8: `15.6.75.60`
 - nghttp3: `1.19.0`
 - OpenSSL: `4.1.0`
-- Upstream release date: `2026-11-16`
+- Upstream release date: `2026-11-26`
 
 The official Node.js release schedule places Node 27 Current in April 2027;
 this alpha is experimental and may change ABI, diagnostics, test status or
@@ -45,6 +45,13 @@ memory-reducer and retained-context behavior. Node-API remains module version
 153, V8 remains 15.6.75.50 and OpenSSL remains 4.1.0. The same 22-patch stack
 applies without source conflicts. The runtime gate requires the exact alpha
 version and nghttp3 1.19.0.
+
+The `alpha.0.2.0` update advances V8 to 15.6.75.60 and updates HTTP/2, TLS
+renegotiation controls, filesystem, zlib, zstd and Undici. One textual
+conflict occurred where upstream changed TTY restoration to run only when
+terminal state changed; the resolved patch retains that condition and the iOS
+`tcsetattr` guard. ECH, QUIC receive-time and the other mobile patches apply
+without additional conflicts.
 
 Node 27's V8 needs a Clang 19.1+ host toolchain for C++20 features that the
 runner's default Clang 18 does not implement. CI installs Clang 20 and the

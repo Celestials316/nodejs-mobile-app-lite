@@ -16,10 +16,10 @@ const { AsyncLocalStorage } = require('node:async_hooks');
 
 const deadline = setTimeout(() => { throw new Error('App runtime smoke timed out'); }, 60000);
 async function main() {
-  assert.equal(process.versions.node, '27.0.0-alpha.0.1.1');
-  assert.equal(process.versions.mobile, process.versions.node + '-2',
+  assert.equal(process.versions.node, '27.0.0-alpha.0.2.0');
+  assert.equal(process.versions.mobile, process.versions.node + '-3',
     'mobile version must retain upstream version metadata');
-  assert.match(process.versions.v8, /^15\.6\.75\.50(?:-node\.\d+)?$/);
+  assert.match(process.versions.v8, /^15\.6\.75\.60(?:-node\.\d+)?$/);
   assert.match(process.versions.openssl, /^4\.1\.0(?:-|$)/, 'OpenSSL 4.1 is expected');
   assert.equal(globalThis.Temporal, undefined, 'Temporal is intentionally trimmed');
   assert.equal(process.config.variables.node_use_quic, true, 'QUIC must be compiled');
