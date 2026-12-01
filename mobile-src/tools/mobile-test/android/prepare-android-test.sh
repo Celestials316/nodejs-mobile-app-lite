@@ -16,6 +16,7 @@ TEST_APP_BASE_DIR="$( cd "$( dirname "$0" )" && cd testnode/ && pwd )"
 TEST_PROXY_TARGETDIR="$( cd "$NODEJS_BASE_DIR" && mkdir -p ./out/android.release/ && cd ./out/android.release/ && pwd )"
 ADB_TIMEOUT="${ADB_TIMEOUT:-15}"
 ADB_INSTALL_TIMEOUT="${ADB_INSTALL_TIMEOUT:-180}"
+REMOTE_TEST_APK=/data/local/tmp/nodejs-mobile-test.apk
 
 # TARGET intentionally expands to either nothing or the two words -s <id>.
 # shellcheck disable=SC2086
@@ -23,10 +24,15 @@ adb_call() {
   timeout "$ADB_TIMEOUT" adb $TARGET "$@"
 }
 
-# An unbounded `adb install` previously consumed the entire 90 minute job.
+# API24 emulators have repeatedly hung in `adb install` streaming mode without
+# producing any output. Push first, then install from local storage, with a
+# separate deadline for each stage.
 adb_install() {
-  timeout "$ADB_INSTALL_TIMEOUT" adb $TARGET install -r \
-    "$TEST_APP_BASE_DIR/app/build/outputs/apk/debug/app-debug.apk" 2>&1
+  timeout "$ADB_TIMEOUT" adb $TARGET push \
+    "$TEST_APP_BASE_DIR/app/build/outputs/apk/debug/app-debug.apk" \
+    "$REMOTE_TEST_APK" || return
+  timeout "$ADB_INSTALL_TIMEOUT" adb $TARGET shell pm install -r \
+    "$REMOTE_TEST_APK"
 }
 
 # Remove symbolic links, which make the Android asset package invalid.
@@ -97,6 +103,7 @@ case "$install_output" in
     exit 1
     ;;
 esac
+adb_call shell rm -f "$REMOTE_TEST_APK" >/dev/null || true
 
 # Start the test app without parameters so it copies the bundled test assets to
 # a writable location (the app reports COPYASSETS:PASS/FAIL when done).
