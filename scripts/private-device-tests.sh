@@ -6,7 +6,10 @@
 set -euo pipefail
 cd source
 exec > >(tee private-app-tests.log) 2>&1
-adb wait-for-device
+timeout "${ADB_WAIT_TIMEOUT:-60}" adb wait-for-device || {
+  echo "::error::ADB device did not become available" >&2
+  exit 1
+}
 ./tools/mobile-test/android/prepare-android-test.sh
 PROXY="$PWD/out/android.release/node"
 "$PROXY" ./test/private-app/runtime-smoke.cjs
