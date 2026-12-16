@@ -2,13 +2,13 @@
 
 ## Pin
 
-- Tag: `v27.0.0-alpha.0.2.0`
-- Commit: `67d935706f7903245478d406eefce3e621085f6f`
-- Node: `27.0.0-alpha.0.2.0`
+- Tag: `v27.0.0-alpha.0.3.0`
+- Commit: `d2d58e4dea49d2adc347252e5fcf1513f9444356`
+- Node: `27.0.0-alpha.0.3.0`
 - V8: `15.6.75.60`
 - nghttp3: `1.19.0`
-- OpenSSL: `4.1.0`
-- Upstream release date: `2026-11-26`
+- OpenSSL: `4.1.1`
+- Upstream release date: `2026-12-09`
 
 The official Node.js release schedule places Node 27 Current in April 2027;
 this alpha is experimental and may change ABI, diagnostics, test status or
@@ -52,6 +52,13 @@ conflict occurred where upstream changed TTY restoration to run only when
 terminal state changed; the resolved patch retains that condition and the iOS
 `tcsetattr` guard. ECH, QUIC receive-time and the other mobile patches apply
 without additional conflicts.
+
+The `alpha.0.3.0` update brings OpenSSL 4.1.1 and upstream TLS group
+selection and handshake diagnostics. V8 remains 15.6.75.60. Upstream now
+selects bundled or shared zlib for V8. The Android target needs
+`ndk_cpufeatures` only when compiling the bundled zlib sources, so its
+dependency now lives inside the bundled branch. The host tools and shared
+zlib path keep the upstream configuration.
 
 Node 27's V8 needs a Clang 19.1+ host toolchain for C++20 features that the
 runner's default Clang 18 does not implement. CI installs Clang 20 and the

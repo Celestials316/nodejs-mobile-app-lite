@@ -40,10 +40,10 @@ index 6c9b51bfb5..d8b1dc9283 100644
  #endif  // __POSIX__
  }
 diff --git a/src/node_internals.h b/src/node_internals.h
-index 282c5fb533..473bccb2f6 100644
+index 4288915c46..7147572360 100644
 --- a/src/node_internals.h
 +++ b/src/node_internals.h
-@@ -360,7 +360,7 @@ class ThreadPoolWork {
+@@ -382,7 +382,7 @@ class ThreadPoolWork {
  
  // Functions defined in node.cc that are exposed via the bootstrapper object
  

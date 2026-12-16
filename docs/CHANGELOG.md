@@ -6,6 +6,7 @@
 </tr>
 <tr>
 <td>
+<a href="#27.0.0-4">27.0.0-4 (private App alpha)</a><br/>
 <a href="#27.0.0-3">27.0.0-3 (private App alpha)</a><br/>
 <a href="#27.0.0-2">27.0.0-2 (private App alpha)</a><br/>
 <a href="#27.0.0-1">27.0.0-1 (private App alpha)</a><br/>
@@ -44,6 +45,16 @@
 </td>
 </tr>
 </table>
+
+<a id="27.0.0-4"></a>
+## 2026-12-16, Version 27.0.0-4 (Private Android App alpha)
+
+- Update Android App lite to Node.js 27.0.0-alpha.0.3.0 at
+  `d2d58e4dea49d2adc347252e5fcf1513f9444356` with OpenSSL 4.1.1.
+- Adapt the V8 build patch to upstream's zlib selection. Only the Android
+  target using bundled zlib depends on `ndk_cpufeatures`.
+- Check for `27.0.0-alpha.0.3.0-4` and OpenSSL 4.1.1 on API24. Retain
+  V8 15.6.75.60, nghttp3 1.19.0, mandatory ECH and native HTTP/3.
 
 <a id="27.0.0-3"></a>
 ## 2026-11-30, Version 27.0.0-3 (Private Android App alpha)

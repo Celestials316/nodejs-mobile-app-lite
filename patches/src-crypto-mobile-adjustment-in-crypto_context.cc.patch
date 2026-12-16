@@ -19,10 +19,10 @@ Co-authored-by: Julia Samól <j.samol@papers.ch>
  1 file changed, 17 insertions(+)
 
 diff --git a/src/crypto/crypto_context.cc b/src/crypto/crypto_context.cc
-index bd6f9c5968..dcb4c44ae9 100644
+index 2d93cac16b..45892b79f4 100644
 --- a/src/crypto/crypto_context.cc
 +++ b/src/crypto/crypto_context.cc
-@@ -317,6 +317,9 @@ bool isSelfIssued(X509* cert) {
+@@ -332,6 +332,9 @@ bool isSelfIssued(X509* cert) {
  #ifdef __APPLE__
  TrustStatus IsTrustDictionaryTrustedForPolicy(CFDictionaryRef trust_dict,
                                                bool is_self_issued) {
@@ -32,7 +32,7 @@ index bd6f9c5968..dcb4c44ae9 100644
    // Trust settings may be scoped to a single application
    // skip as this is not supported
    if (CFDictionaryContainsKey(trust_dict, kSecTrustSettingsApplication)) {
-@@ -408,6 +411,10 @@ TrustStatus IsTrustDictionaryTrustedForPolicy(CFDictionaryRef trust_dict,
+@@ -423,6 +426,10 @@ TrustStatus IsTrustDictionaryTrustedForPolicy(CFDictionaryRef trust_dict,
    return (trust_settings_result == kSecTrustSettingsResultTrustAsRoot)
               ? TrustStatus::TRUSTED
               : TrustStatus::UNSPECIFIED;
@@ -43,7 +43,7 @@ index bd6f9c5968..dcb4c44ae9 100644
  }
  
  TrustStatus IsTrustSettingsTrustedForPolicy(CFArrayRef trust_settings,
-@@ -479,6 +486,8 @@ bool IsCertificateTrustedForPolicy(X509* cert, SecCertificateRef ref) {
+@@ -494,6 +501,8 @@ bool IsCertificateTrustedForPolicy(X509* cert, SecCertificateRef ref) {
    bool trust_evaluated = false;
    bool is_self_issued = isSelfIssued(cert);
  
@@ -52,7 +52,7 @@ index bd6f9c5968..dcb4c44ae9 100644
    // Evaluate user trust domain, then admin. User settings can override
    // admin (and both override the system domain, but we don't check that).
    for (const auto& trust_domain :
-@@ -517,6 +526,14 @@ bool IsCertificateTrustedForPolicy(X509* cert, SecCertificateRef ref) {
+@@ -532,6 +541,14 @@ bool IsCertificateTrustedForPolicy(X509* cert, SecCertificateRef ref) {
        CFRelease(trust_settings);
      }
    }

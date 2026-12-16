@@ -23,10 +23,10 @@ Co-authored-by: João Matos <joao@tritao.eu>
  1 file changed, 120 insertions(+), 4 deletions(-)
 
 diff --git a/common.gypi b/common.gypi
-index 474505ca14..da04b6cdd7 100644
+index 976b25754b..221d8ebdf9 100644
 --- a/common.gypi
 +++ b/common.gypi
-@@ -117,7 +117,7 @@
+@@ -119,7 +119,7 @@
          'obj_dir%': '<(PRODUCT_DIR)/obj.target',
          'v8_base': '<(PRODUCT_DIR)/obj.target/tools/v8_gypfiles/libv8_snapshot.a',
        }],
@@ -35,7 +35,7 @@ index 474505ca14..da04b6cdd7 100644
          'obj_dir%': '<(PRODUCT_DIR)/obj.target',
          'v8_base': '<(PRODUCT_DIR)/libv8_snapshot.a',
        }],
-@@ -225,6 +225,23 @@
+@@ -227,6 +227,23 @@
                }],
              ],
            }],
@@ -59,7 +59,7 @@ index 474505ca14..da04b6cdd7 100644
            ['OS=="solaris"', {
              # pull in V8's postmortem metadata
              'ldflags': [ '-Wl,-z,allextract' ]
-@@ -521,7 +538,7 @@
+@@ -523,7 +540,7 @@
          'cflags!': [ '-fno-omit-frame-pointer' ],
          'ldflags': [ '-fsanitize=undefined' ],
        }],
@@ -68,7 +68,7 @@ index 474505ca14..da04b6cdd7 100644
          'xcode_settings': {
            'OTHER_CFLAGS+': [
              '-fno-omit-frame-pointer',
-@@ -630,11 +647,18 @@
+@@ -637,11 +654,18 @@
            }],
            ['_toolset=="host"', {
              'conditions': [
@@ -89,7 +89,7 @@ index 474505ca14..da04b6cdd7 100644
                  'cflags': [ '-m64' ],
                  'ldflags': [ '-m64' ],
                }],
-@@ -833,6 +857,98 @@
+@@ -840,6 +864,98 @@
            }],
          ],
        }],

@@ -21,10 +21,10 @@ Co-authored-by: Julia Samól <j.samol@papers.ch>
  2 files changed, 35 insertions(+), 7 deletions(-)
 
 diff --git a/node.gyp b/node.gyp
-index 49f70329a4..4b9a7d2b3d 100644
+index 3854c136fd..c95ba2565b 100644
 --- a/node.gyp
 +++ b/node.gyp
-@@ -959,6 +959,12 @@
+@@ -979,6 +979,12 @@
              'HAVE_DTLS=1',
            ],
          }],
@@ -37,7 +37,7 @@ index 49f70329a4..4b9a7d2b3d 100644
          [ 'use_openssl_def==1', {
            # TODO(bnoordhuis) Make all platforms export the same list of symbols.
            # Teach mkssldef.py to generate linker maps that UNIX linkers understand.
-@@ -1080,6 +1086,12 @@
+@@ -1100,6 +1106,12 @@
        ],
  
        'conditions': [
@@ -50,7 +50,7 @@ index 49f70329a4..4b9a7d2b3d 100644
          [ 'node_builtin_modules_path!=""', {
            # When loading builtins from disk, JS source files do not need to
            # trigger rebuilds since the binary reads them at runtime.
-@@ -1466,8 +1478,9 @@
+@@ -1486,8 +1498,9 @@
          ['OS=="solaris"', {
            'ldflags': [ '-I<(SHARED_INTERMEDIATE_DIR)' ]
          }],
@@ -62,7 +62,7 @@ index 49f70329a4..4b9a7d2b3d 100644
            'type': 'none',
          }],
          [ 'node_shared=="true"', {
-@@ -1628,7 +1641,8 @@
+@@ -1648,7 +1661,8 @@
          [ 'node_shared_libuv=="false"', {
            'dependencies': [ 'deps/uv/uv.gyp:libuv#host' ],
          }],
