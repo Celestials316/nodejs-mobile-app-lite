@@ -13,10 +13,31 @@ Co-authored-by: Jaime Bernardo <jaime@janeasystems.com>
 Co-authored-by: Andre Staltz <andre@staltz.com>
 Co-authored-by: Julia Samól <j.samol@papers.ch>
 ---
- deps/openssl/openssl_no_asm.gypi | 4 ++--
- deps/zlib/zlib.gyp               | 9 ++++++++-
- 2 files changed, 10 insertions(+), 3 deletions(-)
+ deps/openssl/config/openssl_configuration_no-asm.h | 9 ++++++++-
+ deps/openssl/openssl_no_asm.gypi                   | 4 ++--
+ deps/zlib/zlib.gyp                                 | 9 ++++++++-
+ 3 files changed, 18 insertions(+), 4 deletions(-)
 
+diff --git a/deps/openssl/config/openssl_configuration_no-asm.h b/deps/openssl/config/openssl_configuration_no-asm.h
+index 9b02c24272..6a076b0ce0 100644
+--- a/deps/openssl/config/openssl_configuration_no-asm.h
++++ b/deps/openssl/config/openssl_configuration_no-asm.h
+@@ -3,7 +3,14 @@
+ # define OPENSSL_LINUX 1
+ #endif
+ 
+-#if defined(OPENSSL_LINUX) && defined(__i386__)
++/* Match the Android source lists in openssl_no_asm.gypi. */
++#if defined(__ANDROID__) && defined(__aarch64__)
++# include "./archs/linux-aarch64/no-asm/include/openssl/configuration.h"
++#elif defined(__ANDROID__) && defined(__x86_64__)
++# include "./archs/linux-x86_64/no-asm/include/openssl/configuration.h"
++#elif defined(__ANDROID__) && defined(__arm__)
++# include "./archs/linux-armv4/no-asm/include/openssl/configuration.h"
++#elif defined(OPENSSL_LINUX) && defined(__i386__)
+ # include "./archs/linux-elf/no-asm/include/openssl/configuration.h"
+ #elif defined(OPENSSL_LINUX) && defined(__ILP32__)
+ # include "./archs/linux-x32/no-asm/include/openssl/configuration.h"
 diff --git a/deps/openssl/openssl_no_asm.gypi b/deps/openssl/openssl_no_asm.gypi
 index 78a29e28e9..c2363a1eed 100644
 --- a/deps/openssl/openssl_no_asm.gypi

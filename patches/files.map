@@ -27,6 +27,7 @@ deps-v8-disable-trap-handler-mobile-platform-tweaks.patch	deps/v8/src/trap-handl
 deps-v8-spell-out-the-128-bit-ShuffleArray-type.patch	deps/v8/src/compiler/turboshaft/wasm-shuffle-reducer.cc
 deps-v8-skip-the-cache-line-layout-assert-on-32-bit-.patch	deps/v8/src/heap/mutable-page.cc
 deps-cares-guard-sys-random.h-on-iOS.patch	deps/cares/config/darwin/ares_config.h
+deps-mobile-gyp-tweaks-zlib-openssl.patch	deps/openssl/config/openssl_configuration_no-asm.h
 deps-mobile-gyp-tweaks-zlib-openssl.patch	deps/openssl/openssl_no_asm.gypi
 deps-mobile-gyp-tweaks-zlib-openssl.patch	deps/zlib/zlib.gyp
 test-mobile-test-harness.patch	test/common/index.js
