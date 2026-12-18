@@ -1,4 +1,4 @@
-# Node.js 27.0.0-alpha.0.3.0 (Alpha); experimental, not a stable Current line.
-# https://github.com/nodejs/node/releases/tag/v27.0.0-alpha.0.3.0
+# Node.js 27.0.0-alpha.0.4.0 (Alpha); experimental, not a stable Current line.
+# https://github.com/nodejs/node/releases/tag/v27.0.0-alpha.0.4.0
 # Pin the immutable upstream tag commit rather than following a moving branch.
-d2d58e4dea49d2adc347252e5fcf1513f9444356
+7c14245ae82613eb286cd763a40b0b9848bcbdc8

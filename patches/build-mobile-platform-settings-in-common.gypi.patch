@@ -23,7 +23,7 @@ Co-authored-by: João Matos <joao@tritao.eu>
  1 file changed, 120 insertions(+), 4 deletions(-)
 
 diff --git a/common.gypi b/common.gypi
-index 976b25754b..221d8ebdf9 100644
+index 27def60228..aff3e8d124 100644
 --- a/common.gypi
 +++ b/common.gypi
 @@ -119,7 +119,7 @@

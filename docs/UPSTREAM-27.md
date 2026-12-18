@@ -2,9 +2,9 @@
 
 ## Pin
 
-- Tag: `v27.0.0-alpha.0.3.0`
-- Commit: `d2d58e4dea49d2adc347252e5fcf1513f9444356`
-- Node: `27.0.0-alpha.0.3.0`
+- Tag: `v27.0.0-alpha.0.4.0`
+- Commit: `7c14245ae82613eb286cd763a40b0b9848bcbdc8`
+- Node: `27.0.0-alpha.0.4.0`
 - V8: `15.6.75.60`
 - nghttp3: `1.19.0`
 - OpenSSL: `4.1.1`
@@ -52,6 +52,10 @@ conflict occurred where upstream changed TTY restoration to run only when
 terminal state changed; the resolved patch retains that condition and the iOS
 `tcsetattr` guard. ECH, QUIC receive-time and the other mobile patches apply
 without additional conflicts.
+
+The `alpha.0.4.0` update includes the upstream V8 JSON.parse fix for
+CVE-2026-143945. The V8 base version remains 15.6.75.60. The materialized
+`deps/v8/src/json` tree matches the upstream tag exactly.
 
 The `alpha.0.3.0` update brings OpenSSL 4.1.1 and upstream TLS group
 selection and handshake diagnostics. V8 remains 15.6.75.60. Upstream now

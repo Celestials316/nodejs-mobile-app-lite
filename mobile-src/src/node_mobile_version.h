@@ -10,7 +10,7 @@
 // Mobile rebuild revision of the same upstream Node version: the -R in the
 // vX.Y.Z-R release tag. Computed and bumped by the Cut release workflow
 // (docs/RELEASING.md on the recipe branch).
-#define NODE_MOBILE_REVISION 4
+#define NODE_MOBILE_REVISION 5
 
 #define NODE_MOBILE_VERSION_IS_RELEASE NODE_VERSION_IS_RELEASE
 
@@ -20,7 +20,7 @@
 #define NODE_MOBILE_TAG "-pre"
 #endif
 
-// Keep upstream prerelease metadata (for example -alpha.0.3.0) before the
+// Keep upstream prerelease metadata (for example -alpha.0.4.0) before the
 // mobile rebuild revision, so process.versions.mobile starts with
 // process.versions.node.
 #define NODE_MOBILE_VERSION_STRING \

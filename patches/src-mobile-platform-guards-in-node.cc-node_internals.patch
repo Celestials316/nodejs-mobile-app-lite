@@ -19,10 +19,10 @@ Co-authored-by: Jaime Bernardo <jaime@janeasystems.com>
  2 files changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/src/node.cc b/src/node.cc
-index 6c9b51bfb5..d8b1dc9283 100644
+index 9ba9ef30ae..195d551d8a 100644
 --- a/src/node.cc
 +++ b/src/node.cc
-@@ -724,6 +724,8 @@ void ResetStdio(bool force_terminal_restore) {
+@@ -741,6 +741,8 @@ void ResetStdio(bool force_terminal_restore) {
        CHECK_NE(err, -1);
      }
  
@@ -31,7 +31,7 @@ index 6c9b51bfb5..d8b1dc9283 100644
      if (s.isatty && restore_terminal) {
        sigset_t sa;
        int err;
-@@ -745,6 +747,7 @@ void ResetStdio(bool force_terminal_restore) {
+@@ -762,6 +764,7 @@ void ResetStdio(bool force_terminal_restore) {
        // - if the process group is orphaned, e.g. because the user logged out,
        //   tcsetattr fails with EIO
      }

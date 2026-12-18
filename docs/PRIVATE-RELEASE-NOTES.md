@@ -1,11 +1,13 @@
-# Private Android App lite 27.0.0-4 with HTTP/3
+# Private Android App lite 27.0.0-5 with HTTP/3
 
 This SDK is built exclusively for the owner's Android danmu_api App from
-Node.js 27.0.0-alpha.0.3.0, pinned to
-`d2d58e4dea49d2adc347252e5fcf1513f9444356`. It is an experimental alpha
-snapshot, not a stable production runtime.
+Node.js 27.0.0-alpha.0.4.0, pinned to
+`7c14245ae82613eb286cd763a40b0b9848bcbdc8`. It is an experimental alpha
+snapshot.
 
-- Update OpenSSL to 4.1.1 and retain V8 15.6.75.60, ngtcp2 1.26.0,
+- Includes the upstream V8 JSON.parse security fix for CVE-2026-143945.
+  Rebuild applications against this SDK and restart running Node.js processes.
+- Retain OpenSSL 4.1.1, V8 15.6.75.60, ngtcp2 1.26.0,
   nghttp2 1.71.0 and nghttp3 1.19.0. The runtime gate checks Node, mobile,
   OpenSSL, V8 and nghttp3 versions.
 - Rebase the 22 mobile patches onto the new alpha. Preserve upstream TLS

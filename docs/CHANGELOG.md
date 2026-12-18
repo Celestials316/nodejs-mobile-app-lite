@@ -6,6 +6,7 @@
 </tr>
 <tr>
 <td>
+<a href="#27.0.0-5">27.0.0-5 (private App alpha)</a><br/>
 <a href="#27.0.0-4">27.0.0-4 (private App alpha)</a><br/>
 <a href="#27.0.0-3">27.0.0-3 (private App alpha)</a><br/>
 <a href="#27.0.0-2">27.0.0-2 (private App alpha)</a><br/>
@@ -45,6 +46,13 @@
 </td>
 </tr>
 </table>
+
+<a id="27.0.0-5"></a>
+## 2026-12-18, Version 27.0.0-5 (Private Android App alpha)
+
+- Update Node.js to 27.0.0-alpha.0.4.0 for the V8 JSON.parse security fix (CVE-2026-143945).
+- Verify the Node.js prerelease and mobile revision 5 in the Android runtime test.
+- Rebuild arm64-v8a, armeabi-v7a and x86_64 with OpenSSL 4.1.1 and HTTP/3.
 
 <a id="27.0.0-4"></a>
 ## 2026-12-16, Version 27.0.0-4 (Private Android App alpha)

@@ -17,5 +17,5 @@
   "native_wasm": true,
   "pointer_compression_64bit": true,
   "release_tag_prefix": "app-lite-v",
-  "source_base": "d2d58e4dea49d2adc347252e5fcf1513f9444356"
+  "source_base": "7c14245ae82613eb286cd763a40b0b9848bcbdc8"
 }

@@ -19,7 +19,7 @@ Co-authored-by: Julia Samól <j.samol@papers.ch>
  1 file changed, 17 insertions(+)
 
 diff --git a/src/crypto/crypto_context.cc b/src/crypto/crypto_context.cc
-index 2d93cac16b..45892b79f4 100644
+index b534377b5d..e290820399 100644
 --- a/src/crypto/crypto_context.cc
 +++ b/src/crypto/crypto_context.cc
 @@ -332,6 +332,9 @@ bool isSelfIssued(X509* cert) {

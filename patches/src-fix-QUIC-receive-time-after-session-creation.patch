@@ -15,7 +15,7 @@ Assisted-by: Codex
  1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/src/quic/endpoint.cc b/src/quic/endpoint.cc
-index 04c9b9d3b4..42c6817b03 100644
+index 89a95441d1..26c560ca3c 100644
 --- a/src/quic/endpoint.cc
 +++ b/src/quic/endpoint.cc
 @@ -1399,13 +1399,15 @@ void Endpoint::Receive(const uint8_t* data,

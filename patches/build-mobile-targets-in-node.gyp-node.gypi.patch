@@ -21,11 +21,11 @@ Co-authored-by: Julia Samól <j.samol@papers.ch>
  2 files changed, 35 insertions(+), 7 deletions(-)
 
 diff --git a/node.gyp b/node.gyp
-index 3854c136fd..c95ba2565b 100644
+index 75c6e1d419..668ed74afe 100644
 --- a/node.gyp
 +++ b/node.gyp
-@@ -979,6 +979,12 @@
-             'HAVE_DTLS=1',
+@@ -992,6 +992,12 @@
+             '<@(node_dtls_sources)',
            ],
          }],
 +        # nodejs-mobile patch to mention iOS
@@ -37,7 +37,7 @@ index 3854c136fd..c95ba2565b 100644
          [ 'use_openssl_def==1', {
            # TODO(bnoordhuis) Make all platforms export the same list of symbols.
            # Teach mkssldef.py to generate linker maps that UNIX linkers understand.
-@@ -1100,6 +1106,12 @@
+@@ -1113,6 +1119,12 @@
        ],
  
        'conditions': [
@@ -50,7 +50,7 @@ index 3854c136fd..c95ba2565b 100644
          [ 'node_builtin_modules_path!=""', {
            # When loading builtins from disk, JS source files do not need to
            # trigger rebuilds since the binary reads them at runtime.
-@@ -1486,8 +1498,9 @@
+@@ -1504,8 +1516,9 @@
          ['OS=="solaris"', {
            'ldflags': [ '-I<(SHARED_INTERMEDIATE_DIR)' ]
          }],
@@ -62,7 +62,7 @@ index 3854c136fd..c95ba2565b 100644
            'type': 'none',
          }],
          [ 'node_shared=="true"', {
-@@ -1648,7 +1661,8 @@
+@@ -1666,7 +1679,8 @@
          [ 'node_shared_libuv=="false"', {
            'dependencies': [ 'deps/uv/uv.gyp:libuv#host' ],
          }],
@@ -71,9 +71,9 @@ index 3854c136fd..c95ba2565b 100644
 +        [ 'OS in "linux mac ios openharmony"', {
            'defines': ['NODE_JS2C_USE_STRING_LITERALS'],
          }],
-         [ 'debug_node=="true"', {
+         [ 'OS=="zos"', {
 diff --git a/node.gypi b/node.gypi
-index a866ba5762..62e6b20561 100644
+index fb656909f7..1b5af9e725 100644
 --- a/node.gypi
 +++ b/node.gypi
 @@ -285,6 +285,11 @@
@@ -116,7 +116,7 @@ index a866ba5762..62e6b20561 100644
              # -force_load or --whole-archive are not applicable for
              # the static library
              [ 'force_load=="true"', {
-@@ -492,5 +501,10 @@
+@@ -500,5 +509,10 @@
          }],
        ],
      }],

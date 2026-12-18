@@ -3,9 +3,9 @@
 ## Scope and provenance
 
 The repository is `Celestials316/nodejs-mobile-app-lite` (account 2). The
-`recipe-v27` branch builds only Node.js 27.0.0-alpha.0.3.0 Android lite, pinned
+`recipe-v27` branch builds only Node.js 27.0.0-alpha.0.4.0 Android lite, pinned
 to the official alpha tag commit
-`d2d58e4dea49d2adc347252e5fcf1513f9444356`. The independent profile and
+`7c14245ae82613eb286cd763a40b0b9848bcbdc8`. The independent profile and
 `app-lite-v` tags prevent mixing it with Node 24 or fogtape's public SDKs.
 Android API24 and the three ABIs used by the App are preserved:
 arm64-v8a, armeabi-v7a and x86_64. iOS and full builds are rejected.
