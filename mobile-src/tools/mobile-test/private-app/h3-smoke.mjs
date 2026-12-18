@@ -34,13 +34,14 @@ const endpoint=await listen(session => {
     stream.sendHeaders({':status':200,'content-type':'application/octet-stream'});
     stream.setBody(body);
   };
-},{sni:{'*':{keys:[key],certs:[cert]}},onheaders:function(headers){
+},{alpn:['h3'],sni:{'*':{keys:[key],certs:[cert]}},onheaders:function(headers){
   assert.equal(headers[':authority'],'localhost');
 }});
 assert.equal(tls.ECH_SUPPORTED,true,'OpenSSL 4.1 ECH must be exposed');
 let client;
 try {
-  client=await connect(endpoint.address,{servername:'localhost',ca:[cert]});
+  const options={alpn:'h3',servername:'localhost',ca:[cert],verifyPeer:'strict'};
+  client=await connect(endpoint.address,options);
   const opened=await client.opened;
   assert.equal(opened.protocol,'h3');
   for(const [method,body] of [['GET',undefined],['POST',Buffer.from('弹幕 H3 '.repeat(4096))]]) {
@@ -52,14 +53,12 @@ try {
     assert.deepEqual(await collect(stream),body ?? Buffer.from('h3-中文-ok'));
     await stream.closed;
   }
-  let echProbe,echRejected=false;
+  const echProbe=await connect(endpoint.address,{...options,echConfigList:localECHConfigList()});
   try {
-    echProbe=await connect(endpoint.address,{servername:'localhost',ca:[cert],
-      verifyPeer:'strict',echConfigList:localECHConfigList()});
-    await echProbe.opened;
-  } catch {echRejected=true;}
-  finally {if(echProbe) await echProbe.close().catch(()=>{});}
-  assert.equal(echRejected,true,'QUIC ECH must not fall back to plaintext SNI');
+    // QUIC CRYPTO_ERROR (0x100) plus the TLS ech_required alert (121).
+    await assert.rejects(echProbe.opened,{code:'ERR_QUIC_TRANSPORT_ERROR',errorCode:0x179n},
+      'QUIC ECH must not fall back to plaintext SNI');
+  } finally {await echProbe.close().catch(()=>{});}
   console.log('PRIVATE_APP_H3_OK');
 } finally {
   if(client) await client.close();
