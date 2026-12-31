@@ -13,17 +13,21 @@ enabled wherever the constant exists.
  1 file changed, 2 insertions(+)
 
 diff --git a/deps/v8/src/heap/mutable-page.cc b/deps/v8/src/heap/mutable-page.cc
-index a63309718d..8c7eb3693a 100644
+index 692117b30a..d50a5cd23a 100644
 --- a/deps/v8/src/heap/mutable-page.cc
 +++ b/deps/v8/src/heap/mutable-page.cc
-@@ -49,9 +49,11 @@ MutablePage::MutablePage(Heap* heap, BaseSpace* space, size_t chunk_size,
-   // This assert is merely necessary but not sufficient to guarantee that the
-   // fields sit on the same cacheline as the metadata object itself is
-   // dynamically allocated without alignment restrictions.
+@@ -36,6 +36,7 @@ MutablePage::MutablePage(Heap* heap, BaseSpace* space, size_t chunk_size,
+         sizeof(MemoryChunk), MemoryAllocator::GetCommitPageSizeBits(), size());
+   }
+ 
 +#if defined(__cpp_lib_hardware_interference_size)
-   static_assert(
-       kOffsetOfFirstFastField / std::hardware_destructive_interference_size ==
-       kOffsetOfLastFastField / std::hardware_destructive_interference_size);
+   // TODO(sroettger): The following fields are accessed most often (AFAICT) and
+   // are moved to the end to occupy the same cache line as the slot set array.
+   // Without this change, there was a 0.5% performance impact after cache line
+@@ -54,6 +55,7 @@ MutablePage::MutablePage(Heap* heap, BaseSpace* space, size_t chunk_size,
+   static_assert(kInterferenceSize < 64 ||
+                 kOffsetOfFirstFastField / kInterferenceSize ==
+                     kOffsetOfLastFastField / kInterferenceSize);
 +#endif
  }
  

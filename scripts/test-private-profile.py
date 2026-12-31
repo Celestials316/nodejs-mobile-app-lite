@@ -57,7 +57,12 @@ class PrivateProfile(unittest.TestCase):
         self.assertIn('SimdShuffle::ShuffleArray<kSimd128Size> shuffle_bytes;',source)
         self.assertNotIn('SimdShuffle::ShuffleArray shuffle_bytes;',source)
         page=(SOURCE/'deps/v8/src/heap/mutable-page.cc').read_text()
-        self.assertIn('#if defined(__cpp_lib_hardware_interference_size)',page)
+        # The interference constant is now declared before the layout assertion.
+        guard='#if defined(__cpp_lib_hardware_interference_size)'
+        self.assertIn(guard,page)
+        guarded=page.split(guard,1)[1].split('#endif',1)[0]
+        self.assertIn('std::hardware_destructive_interference_size',guarded)
+        self.assertIn('static_assert(kInterferenceSize < 64 ||',guarded)
     def test_node27_ech_patch_and_device_gates(self):
         self.assertTrue((SOURCE/'src/crypto/crypto_ech.h').is_file())
         self.assertIn('ECH_SUPPORTED',(SOURCE/'lib/tls.js').read_text())

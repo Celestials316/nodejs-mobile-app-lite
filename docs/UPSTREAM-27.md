@@ -2,13 +2,14 @@
 
 ## Pin
 
-- Tag: `v27.0.0-alpha.0.4.0`
-- Commit: `7c14245ae82613eb286cd763a40b0b9848bcbdc8`
-- Node: `27.0.0-alpha.0.4.0`
+- Tag: `v27.0.0-alpha.0.6.0`
+- Commit: `37cd311d603895eb0ca0c457dc2bde5252d7cfaf`
+- Node: `27.0.0-alpha.0.6.0`
 - V8: `15.6.75.60`
+- nghttp2: `1.72.0`
 - nghttp3: `1.19.0`
 - OpenSSL: `4.1.1`
-- Upstream release date: `2026-12-09`
+- Upstream release date: `2026-12-30`
 
 The official Node.js release schedule places Node 27 Current in April 2027;
 this alpha is experimental and may change ABI, diagnostics, test status or
@@ -63,6 +64,13 @@ selects bundled or shared zlib for V8. The Android target needs
 `ndk_cpufeatures` only when compiling the bundled zlib sources, so its
 dependency now lives inside the bundled branch. The host tools and shared
 zlib path keep the upstream configuration.
+
+The `alpha.0.6.0` update includes the changes from `alpha.0.5.0` and upgrades
+nghttp2 to 1.72.0. V8's revised layout check now handles interference sizes
+below 64 bytes. The feature guard covers the entire check, including the
+constant declaration, for host libraries that lack the C++17 constant.
+The QUIC default patch preserves upstream's renamed `global_navigator` field.
+The Android runtime test checks nghttp2 alongside nghttp3.
 
 Node 27's V8 needs a Clang 19.1+ host toolchain for C++20 features that the
 runner's default Clang 18 does not implement. CI installs Clang 20 and the

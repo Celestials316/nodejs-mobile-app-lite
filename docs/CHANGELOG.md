@@ -6,6 +6,7 @@
 </tr>
 <tr>
 <td>
+<a href="#27.0.0-6">27.0.0-6 (private App alpha)</a><br/>
 <a href="#27.0.0-5">27.0.0-5 (private App alpha)</a><br/>
 <a href="#27.0.0-4">27.0.0-4 (private App alpha)</a><br/>
 <a href="#27.0.0-3">27.0.0-3 (private App alpha)</a><br/>
@@ -46,6 +47,14 @@
 </td>
 </tr>
 </table>
+
+<a id="27.0.0-6"></a>
+## 2026-12-31, Version 27.0.0-6 (Private Android App alpha)
+
+- Update Node.js to 27.0.0-alpha.0.6.0 at
+  `37cd311d603895eb0ca0c457dc2bde5252d7cfaf`.
+- Adapt the 32-bit V8 host check and the default QUIC option to the new source.
+- Verify mobile revision 6 and nghttp2 1.72.0 in the API24 runtime test.
 
 <a id="27.0.0-5"></a>
 ## 2026-12-18, Version 27.0.0-5 (Private Android App alpha)

@@ -16,8 +16,8 @@ const { AsyncLocalStorage } = require('node:async_hooks');
 
 const deadline = setTimeout(() => { throw new Error('App runtime smoke timed out'); }, 60000);
 async function main() {
-  assert.equal(process.versions.node, '27.0.0-alpha.0.4.0');
-  assert.equal(process.versions.mobile, process.versions.node + '-5',
+  assert.equal(process.versions.node, '27.0.0-alpha.0.6.0');
+  assert.equal(process.versions.mobile, process.versions.node + '-6',
     'mobile version must retain upstream version metadata');
   assert.match(process.versions.v8, /^15\.6\.75\.60(?:-node\.\d+)?$/);
   assert.match(process.versions.openssl, /^4\.1\.1(?:-|$)/, 'OpenSSL 4.1.1 is expected');
@@ -25,6 +25,7 @@ async function main() {
   assert.equal(process.config.variables.node_use_quic, true, 'QUIC must be compiled');
   assert.equal(process.config.variables.node_use_ffi, false, 'FFI is intentionally trimmed');
   assert.ok(process.versions.ngtcp2);
+  assert.equal(process.versions.nghttp2, '1.72.0');
   assert.equal(process.versions.nghttp3, '1.19.0');
   assert.equal(typeof require('node:quic').connect, 'function', 'QUIC enabled by default');
   assert.equal(process.config.variables.v8_enable_webassembly, 1);

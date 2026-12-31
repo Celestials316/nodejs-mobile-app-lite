@@ -1,18 +1,16 @@
-# Private Android App lite 27.0.0-5 with HTTP/3
+# Private Android App lite 27.0.0-6 with HTTP/3
 
 This SDK is built exclusively for the owner's Android danmu_api App from
-Node.js 27.0.0-alpha.0.4.0, pinned to
-`7c14245ae82613eb286cd763a40b0b9848bcbdc8`. It is an experimental alpha
+Node.js 27.0.0-alpha.0.6.0, pinned to
+`37cd311d603895eb0ca0c457dc2bde5252d7cfaf`. It is an experimental alpha
 snapshot.
 
-- Includes the upstream V8 JSON.parse security fix for CVE-2026-143945.
-  Rebuild applications against this SDK and restart running Node.js processes.
-- Retain OpenSSL 4.1.1, V8 15.6.75.60, ngtcp2 1.26.0,
-  nghttp2 1.71.0 and nghttp3 1.19.0. The runtime gate checks Node, mobile,
-  OpenSSL, V8 and nghttp3 versions.
-- Rebase the 22 mobile patches onto the new alpha. Preserve upstream TLS
-  group selection and diagnostics. Link NDK CPU features for Android
-  targets using V8's bundled zlib.
+- Update nghttp2 to 1.72.0 and check it in the Android runtime test alongside
+  Node, mobile, OpenSSL, V8 and nghttp3.
+- Keep OpenSSL 4.1.1, V8 15.6.75.60, ngtcp2 1.26.0 and nghttp3 1.19.0.
+- Rebase all 22 mobile patches. Guard the revised V8 cache-line check on
+  32-bit hosts without the C++17 interference constant and keep the upstream
+  navigator option rename.
 - Keep native QUIC/HTTP/3 enabled by default through `node:quic`.
   Existing fetch and node-fetch requests retain their transports.
 - Keep the complete ICU API with the reviewed danmu data profile, all web
